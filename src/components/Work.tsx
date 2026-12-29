@@ -54,6 +54,17 @@ function Card({ project, index }: { project: Project; index: number }) {
             ))}
           </div>
         </div>
+
+        {project.notes && (
+          <div className="mt-8 grid gap-x-8 gap-y-6 border-t border-line pt-6 md:grid-cols-2">
+            {project.notes.map((n) => (
+              <div key={n.title}>
+                <h4 className="text-sm font-semibold text-ink">{n.title}</h4>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-dim">{n.body}</p>
+              </div>
+            ))}
+          </div>
+        )}
       </article>
     </Reveal>
   );

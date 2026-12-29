@@ -237,6 +237,20 @@ export function ProjectDetail({ id }: { id: string }) {
         </ul>
       </section>
 
+      {p.notes && (
+        <section className="mt-8">
+          <h3 className="eyebrow mb-4">How it works, and why</h3>
+          <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+            {p.notes.map((n) => (
+              <div key={n.title}>
+                <h4 className="text-sm font-semibold text-ink">{n.title}</h4>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-dim">{n.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="mt-8">
         <h3 className="eyebrow mb-3">Stack</h3>
         <div className="flex flex-wrap gap-1.5">

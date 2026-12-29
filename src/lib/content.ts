@@ -27,6 +27,8 @@ export type Project = {
   stack: string[];
   status?: string;
   highlights: string[];
+  /** the reasoning behind the build: design decisions, trade-offs, lessons */
+  notes?: { title: string; body: string }[];
   /** headline numbers for the project page, straight from the resume */
   metrics: { value: string; label: string }[];
   /** per-project accent (a theme color token name) */
@@ -52,6 +54,24 @@ export const projects: Project[] = [
       { value: "$2,500/mo", label: "infra cost cut vs managed etcd" },
       { value: "+30%", label: "TPS headroom" },
     ],
+    notes: [
+      {
+        title: "Why build it",
+        body: "SculptAI was paying $2,500 a month for managed etcd, and I wanted to really understand consensus. Self-hosting etcd was the more conservative choice, and with a bigger team I'd probably pick it. Kepler only replaced etcd inside our own infrastructure, with an easy revert path the whole time.",
+      },
+      {
+        title: "The write path",
+        body: "Every write lands in a checksummed write-ahead log, then a sorted memtable that flushes to SSTables on disk. On restart, the log is replayed up to the first bad checksum and truncated there, so a crash mid-append leaves a clean tail instead of a corrupt one.",
+      },
+      {
+        title: "Snapshots and conflicts",
+        body: "Each key is stored with an inverted timestamp, so the newest version sorts first and a snapshot read is a single forward seek. Transactions buffer their writes locally, and the first to commit wins: if a key you read has changed since your snapshot, your commit aborts.",
+      },
+      {
+        title: "Learning to trust it",
+        body: "The hardest part was trusting it. The tests force the cases where consensus breaks: killing the leader, cutting off a minority and checking it can't commit, then healing the partition and checking that every replica converges.",
+      },
+    ],
     accent: "accent",
     demo: "kepler",
   },
@@ -73,6 +93,24 @@ export const projects: Project[] = [
       { value: "45 → 12 min", label: "MTTR on P0/P1 incidents" },
       { value: "3", label: "telemetry sources: metrics, traces, logs" },
     ],
+    notes: [
+      {
+        title: "Shipped in shadow mode",
+        body: "Labeling enough past incidents to prove accuracy up front would have taken about a month. Instead I made the decision reversible: Sentinel shipped in four days, posting its best guess in the incident channel with no authority to page or remediate, and two weeks to prove useful or get pulled.",
+      },
+      {
+        title: "Did it work?",
+        body: "It matched the postmortem root cause in 3 of 5 incidents, and engineers started citing its suggestions unprompted, so we gave it more weight step by step. Other improvements landed in the same period, so I don't credit Sentinel with the whole MTTR drop.",
+      },
+      {
+        title: "How it investigates",
+        body: "The agent gets read-only tools for metrics, logs, traces, recent deploys, and runbooks, and has to finish by filing a structured report: root cause, evidence, and a proposed fix. It can't execute that fix. A person approves it first.",
+      },
+      {
+        title: "Testing the agent",
+        body: "A chaos injector breaks a demo microservice system in known ways, such as a memory leak, a dependency timeout, or a bad config. The eval harness then checks whether Sentinel names the right cause.",
+      },
+    ],
     accent: "red",
     demo: "sentinel",
   },
@@ -93,6 +131,20 @@ export const projects: Project[] = [
       { value: "200ms", label: "p99 scoring latency" },
       { value: "-15%", label: "fraud losses" },
       { value: "-10%", label: "false positives" },
+    ],
+    notes: [
+      {
+        title: "Why accuracy is the wrong metric",
+        body: "At a 0.5% fraud rate, a model that approves everything is 99.5% accurate and catches nothing. Class weighting makes the rare fraud cases count during training.",
+      },
+      {
+        title: "No peeking at the future",
+        body: "A fraud model can look great offline by training on data it wouldn't have had at decision time. Every feature is computed as of the transaction's own timestamp, including in historical backfills.",
+      },
+      {
+        title: "Thresholds follow cost",
+        body: "Missing fraud and blocking a good customer don't cost the same, and the balance shifts by fraud type. Each type gets its own threshold, so risk teams can tune one without moving the others.",
+      },
     ],
     accent: "amber",
     demo: null,
