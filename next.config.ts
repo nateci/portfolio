@@ -45,6 +45,10 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.join(__dirname),
   },
+  // The scrolling page lived at /classic before it became the home page.
+  async redirects() {
+    return [{ source: "/classic", destination: "/", permanent: true }];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

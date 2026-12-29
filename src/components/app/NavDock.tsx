@@ -71,9 +71,9 @@ export function NavDock({ parts }: { parts: string[] }) {
 
           <div className="flex items-center gap-2">
             <a
-              href="/classic"
+              href="/"
               title="The whole site as one scrolling page"
-              className="hidden items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs text-ink-faint transition-colors hover:text-ink lg:inline-flex"
+              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs text-ink-faint transition-colors hover:text-ink"
             >
               <Rows3 className="h-3.5 w-3.5" />
               classic view

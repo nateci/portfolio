@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowRight, Compass, FileText } from "lucide-react";
+import { ArrowRight, Compass, FileText, Orbit } from "lucide-react";
 import { profile, projects } from "@/lib/content";
 import { GithubIcon, LinkedinIcon } from "./icons";
 import { HeroField } from "./HeroField";
@@ -12,10 +12,11 @@ import { Telemetry } from "./Telemetry";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 /**
- * `tour`: the 3D app's landing view. Swaps the primary button for a big
- * "Start the tour" call-to-action and adds jump links into each project.
+ * Default: the scrolling home page, whose primary button opens the 3D site.
+ * `tour`: the 3D app's landing view. The primary button becomes "Start the
+ * tour", with jump links into each project.
  */
-export function Hero({ workHref = "#work", tour = false }: { workHref?: string; tour?: boolean }) {
+export function Hero({ workHref = "/explore", tour = false }: { workHref?: string; tour?: boolean }) {
   return (
     <section id="top" className="relative overflow-hidden">
       {/* 2D field only shows if the WebGL world fails to start */}
@@ -84,10 +85,11 @@ export function Hero({ workHref = "#work", tour = false }: { workHref?: string; 
             ) : (
               <a
                 href={workHref}
-                className="group inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-bg transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+                className="tour-cta group inline-flex items-center gap-2.5 rounded-xl bg-accent px-6 py-3.5 text-base font-semibold text-bg transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
               >
-                Explore the work
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                <Orbit className="h-5 w-5 transition-transform duration-700 group-hover:rotate-180" />
+                Explore in 3D
+                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </a>
             )}
           </Magnetic>

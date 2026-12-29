@@ -13,7 +13,7 @@ import { href, useHashRoute } from "./route";
 // ---------------------------------------------------------------------------
 // The navigable 3D site. The hash route picks a view; each view tells the
 // WebGL world where to fly (via the scene bus) and renders its HTML panel
-// beside the framed subject. The classic scrolling page lives at /classic.
+// beside the framed subject. The classic scrolling page lives at /.
 // ---------------------------------------------------------------------------
 
 function HomeView() {

@@ -1,13 +1,33 @@
+import type { Metadata } from "next";
+import { LegacyHashRedirect } from "@/components/LegacyHashRedirect";
+import { Nav } from "@/components/Nav";
 import { SceneCanvas } from "@/components/SceneCanvas";
-import { AppShell } from "@/components/app/AppShell";
+import { Hero } from "@/components/Hero";
+import { Work } from "@/components/Work";
+import { Experience } from "@/components/Experience";
+import { Stack } from "@/components/Stack";
+import { Contact, Footer } from "@/components/Contact";
 
-// The navigable 3D site: pick a project, role, or section and the camera flies
-// there. The full scrolling page is at /classic.
+// The default view: everything on one scrolling page, with the camera following
+// scroll. The navigable 3D version is at /explore.
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
 export default function Home() {
   return (
     <>
-      <SceneCanvas mode="nav" />
-      <AppShell />
+      <LegacyHashRedirect />
+      <SceneCanvas mode="scroll" />
+      <Nav />
+      <main className="flex-1">
+        <Hero />
+        <Work />
+        <Experience />
+        <Stack />
+        <Contact />
+      </main>
+      <Footer />
     </>
   );
 }
