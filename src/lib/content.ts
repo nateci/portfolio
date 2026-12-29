@@ -9,7 +9,6 @@ export const profile = {
   tagline:
     "I work across the stack: distributed systems in Rust, applied AI in production, and the infrastructure to ship it all at scale.",
   available: "Available Sep 2027",
-  location: "Boston / NYC / Houston",
   email: "cirino.na@northeastern.edu",
   phone: "832-833-5202",
   links: {

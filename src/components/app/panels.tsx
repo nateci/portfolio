@@ -423,7 +423,7 @@ export function ContactPanel() {
         </a>
       </div>
       <p className="mt-10 font-mono text-xs text-ink-faint">
-        {profile.available} · {profile.location}
+        {profile.available}
       </p>
     </Panel>
   );

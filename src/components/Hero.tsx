@@ -39,7 +39,7 @@ export function Hero({ workHref = "#work", tour = false }: { workHref?: string; 
             <span className="relative inline-flex h-2 w-2 rounded-full bg-green" />
           </span>
           <span className="eyebrow text-ink-dim">
-            {profile.available} · {profile.location}
+            {profile.available}
           </span>
         </motion.div>
 
