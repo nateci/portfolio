@@ -8,7 +8,7 @@ export const profile = {
   role: "Software Engineer",
   tagline:
     "I work across the stack: distributed systems in Rust, applied AI in production, and the infrastructure to ship it all at scale.",
-  available: "Available May 1, 2027",
+  available: "Available Sep 2027",
   location: "Boston / NYC / Houston",
   email: "cirino.na@northeastern.edu",
   phone: "832-833-5202",
@@ -133,14 +133,14 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    id: "klaviyo",
-    company: "Klaviyo",
-    role: "Software Engineering Co-op",
-    period: "Jan 2027 - Apr 2027",
-    location: "Boston, MA",
+    id: "anduril",
+    company: "Anduril Industries",
+    role: "Software Engineering Intern",
+    period: "May 2027 - Aug 2027",
+    location: "Costa Mesa, CA",
     incoming: true,
     points: [
-      "Joining the Customer Agent team, building Klaviyo's AI agent that answers shoppers across chat, email, and SMS.",
+      "Incoming on the Maritime Enabling Technologies team, working on Lattice.",
     ],
   },
   {
@@ -149,10 +149,10 @@ export const experience: Experience[] = [
     role: "Software Engineering Co-op",
     period: "Jul 2026 - Dec 2026",
     location: "Boston, MA",
-    current: true,
     points: [
       "Built and presented Harbor, an internal tool routing tasks to the best-fit, lowest-cost LLM/agent (Codex, Claude Code, Devin, Cursor) and running up to 10 concurrent agent sessions across the SDLC; adopted by 100+ engineers.",
-      "Owned gift card cash-out end to end across 3 teams for an October 2026 legal deadline: a federated eligibility schema, 50-state rules engine, zero-out API, and UI replacing a manual register payout behind thousands of tickets.",
+      "Architected gift receipts at point of sale, projected 45K+ chainwide this holiday: new federated GraphQL mutations for issuance, return, and cross-subgraph guest customer creation, plus a flag suppressing purchaser notifications.",
+      "Owned gift card cash-out end to end across 3 teams for an October 2026 legal deadline: a federated eligibility schema, 50-state rules engine, zero-out API, and UI replacing a manual register payout.",
     ],
   },
   {
@@ -171,9 +171,8 @@ export const experience: Experience[] = [
     id: "sculptai",
     company: "SculptAI",
     role: "Software Engineer",
-    period: "Jan 2025 - present",
+    period: "Jan 2025 - Dec 2026",
     location: "New York, NY",
-    current: true,
     points: [
       "Shipped Sentinel, an AI SRE agent in production that triages P0/P1 incidents, correlating Prometheus, Tempo, and Loki telemetry into likely root causes for the on-call engineer and cutting MTTR from 45 to 12 minutes.",
       "Engineered the full-stack application (Flask, Redux, React Native/Expo, Redis) serving 1,000+ users.",
@@ -215,6 +214,6 @@ export const education = {
   school: "Northeastern University",
   degree: "B.S. Computer Science, Systems Concentration",
   detail: "GPA 3.6 · Dean's List (all semesters)",
-  period: "Boston, MA · Dec 2027",
+  period: "Boston, MA · Jan 2028",
   honors: ["json-io OSS Contributor", "Tech Lead, Northeastern Electronic Racing", "PawHacks"],
 };
